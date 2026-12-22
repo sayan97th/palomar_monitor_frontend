@@ -1,0 +1,810 @@
+/* Citations view container */
+.citations-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-lg);
+}
+
+/* Summary stats row */
+.citations-stats {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: var(--snx-space-lg);
+}
+
+.citations-stat {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+  padding: var(--snx-space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.citations-stat--engines {
+  justify-content: flex-start;
+}
+
+.citations-stat__value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--snx-color-accent);
+  line-height: 1.1;
+  word-break: break-word;
+}
+
+.citations-stat__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--snx-color-text-secondary);
+  font-weight: 600;
+  margin-top: var(--snx-space-xs);
+}
+
+/* AI engine breakdown bars */
+.citations-engine-bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-sm);
+  margin-top: var(--snx-space-sm);
+}
+
+.citations-engine-bar__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.citations-engine-bar__count {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--snx-color-text-primary);
+}
+
+.citations-engine-bar__track {
+  height: 6px;
+  background-color: var(--snx-color-bg-primary);
+  border-radius: var(--snx-radius-sm);
+  overflow: hidden;
+}
+
+.citations-engine-bar__fill {
+  height: 100%;
+  border-radius: var(--snx-radius-sm);
+  transition: width 0.3s ease;
+}
+
+/* Engine-specific colors */
+.engine-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.engine-chatgpt {
+  background-color: rgba(16, 163, 127, 0.15);
+  color: #10a37f;
+}
+.engine-fill-chatgpt {
+  background-color: #10a37f;
+}
+
+.engine-google_ai_mode {
+  background-color: rgba(66, 133, 244, 0.15);
+  color: #4285f4;
+}
+.engine-fill-google_ai_mode {
+  background-color: #4285f4;
+}
+
+
+/* Claude — Anthropic's book-cloth brand color */
+.engine-claude {
+  background-color: rgba(204, 120, 92, 0.15);
+  color: #cc785c;
+}
+.engine-fill-claude {
+  background-color: #cc785c;
+}
+
+/* Google AI Overviews — Google brand yellow */
+.engine-google_aio,
+.engine-google_ai_overviews {
+  background-color: rgba(251, 188, 4, 0.18);
+  color: #b88a00;
+}
+.engine-fill-google_aio,
+.engine-fill-google_ai_overviews {
+  background-color: #fbbc04;
+}
+
+/* Filter bar — engine pills on their own row, then the keyword + market
+ * dropdowns share the row beneath. Two clean rows rather than one wrapping
+ * row keeps the pill control visually distinct from the dropdown controls. */
+.citations-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--snx-space-md);
+  padding: var(--snx-space-md) var(--snx-space-lg);
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+}
+
+.citations-filter__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--snx-space-sm);
+}
+
+/* Engine pills take the full first row so the dropdowns always sit together
+ * on the row below — no awkward gaps from mixing pills and selects inline. */
+.citations-filter__group--engines {
+  flex-basis: 100%;
+}
+
+/* The keyword + market dropdowns, grouped so they wrap as a unit and align
+ * on a single row. Wider gap between the two controls than within each. */
+.citations-filter__group--controls {
+  gap: var(--snx-space-lg);
+}
+
+/* One label+select pair (e.g. "Keyword: [▾]"). */
+.citations-filter__control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--snx-space-sm);
+}
+
+.citations-filter__select {
+  background: var(--snx-color-bg-primary);
+  border: 1px solid var(--snx-color-surface);
+  color: var(--snx-color-text-primary);
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.8125rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.citations-filter__select:focus {
+  outline: 2px solid var(--snx-color-accent);
+  outline-offset: 1px;
+}
+
+.citations-filter__label {
+  font-size: 0.875rem;
+  color: var(--snx-color-text-secondary);
+  font-weight: 600;
+  margin-right: var(--snx-space-xs);
+}
+
+.citations-filter__btn {
+  background: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  color: var(--snx-color-text-secondary);
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--snx-radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.citations-filter__btn:hover {
+  border-color: var(--snx-color-accent);
+  color: var(--snx-color-text-primary);
+}
+
+.citations-filter__btn.is-active {
+  background-color: var(--snx-color-accent-hover);
+  border-color: var(--snx-color-accent);
+  color: #fff;
+}
+
+/* Citations table */
+.citations-table-wrap {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+  padding: var(--snx-space-lg);
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+}
+
+.citations-table-wrap .citations-table {
+  /* Inner scroll — same pattern as scores/keywords tables */
+  display: block;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.citations-table-wrap .citations-table thead,
+.citations-table-wrap .citations-table tbody {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.citations-table-wrap .citations-table thead {
+  position: sticky;
+  top: 0;
+  background-color: var(--snx-color-bg-secondary);
+  z-index: 1;
+}
+
+.citations-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.citations-table th,
+.citations-table td {
+  padding: var(--snx-space-sm);
+  text-align: left;
+  border-bottom: 1px solid var(--snx-color-surface);
+  vertical-align: top;
+}
+
+.citations-table th {
+  font-weight: 600;
+  color: var(--snx-color-text-secondary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.citations-table tr:hover td {
+  background-color: var(--snx-color-accent-light);
+}
+
+.citations-table__query {
+  max-width: 320px;
+  font-size: 0.875rem;
+  color: var(--snx-color-text-primary);
+  line-height: 1.4;
+}
+
+.citations-table__url a {
+  color: var(--snx-color-accent-hover);
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.citations-table__url a:hover {
+  text-decoration: underline;
+}
+
+.citations-table__date {
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-secondary);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--snx-color-text-secondary);
+  font-style: italic;
+}
+
+/* Citation type badges */
+.citation-type {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.citation-type--direct {
+  background-color: var(--snx-color-success-light);
+  color: #5a7048; /* Sage -2 — direct citation = best */
+}
+
+.citation-type--paraphrase {
+  background-color: rgba(84, 98, 100, 0.18);
+  color: #546264; /* Iris — paraphrase = mid */
+}
+
+.citation-type--mention {
+  background-color: rgba(10, 23, 23, 0.08);
+  color: var(--snx-color-text-muted);
+}
+
+/* ----------------------------------------------------------------------
+ * Share of Voice — stacked horizontal bar showing what % of citations are
+ * about us vs. each tracked competitor. Reads as a single 100% bar with
+ * colored segments, then a legend below with exact counts + percentages.
+ * ---------------------------------------------------------------------- */
+.sov {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+  padding: var(--snx-space-lg);
+}
+
+.sov__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--snx-space-sm);
+  margin-bottom: var(--snx-space-md);
+}
+
+.sov__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--snx-color-text-primary);
+  margin: 0;
+}
+
+.sov__subtitle {
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-secondary);
+}
+
+.sov__bar {
+  display: flex;
+  height: 16px;
+  border-radius: var(--snx-radius-sm);
+  overflow: hidden;
+  background-color: var(--snx-color-bg-primary);
+  margin-bottom: var(--snx-space-md);
+}
+
+.sov__segment {
+  height: 100%;
+  transition: width 0.3s ease;
+  /* Tiny gap between segments via box-shadow inset, so adjacent
+   * different-colored segments don't visually merge */
+  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.4);
+}
+
+.sov__segment:last-child {
+  box-shadow: none;
+}
+
+.sov__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--snx-space-md);
+}
+
+.sov__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-primary);
+}
+
+/* The "Your brand" entry gets a slightly heavier weight so it's visually
+ * prominent even when its color (97 Red) is one of many in the legend. */
+.sov__legend-item--us .sov__label {
+  font-weight: 700;
+}
+
+.sov__swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--snx-radius-sm);
+  flex-shrink: 0;
+}
+
+.sov__label {
+  font-weight: 600;
+}
+
+.sov__count,
+.sov__pct {
+  color: var(--snx-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------------
+ * Competitor Breakdown table — one row per tracked competitor.
+ * Same surface treatment as the citations-table-wrap, no scroll
+ * (competitor lists are small, usually <20 records).
+ * ---------------------------------------------------------------------- */
+.competitor-breakdown {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+  padding: var(--snx-space-lg);
+}
+
+.competitor-breakdown__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--snx-color-text-primary);
+  margin: 0 0 var(--snx-space-md);
+}
+
+.competitor-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.competitor-table th,
+.competitor-table td {
+  padding: var(--snx-space-sm);
+  text-align: left;
+  border-bottom: 1px solid var(--snx-color-surface);
+  vertical-align: middle;
+}
+
+.competitor-table th {
+  font-weight: 600;
+  color: var(--snx-color-text-secondary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.competitor-table tr:hover td {
+  background-color: var(--snx-color-accent-light);
+}
+
+.competitor-table__name {
+  font-weight: 600;
+  color: var(--snx-color-text-primary);
+}
+
+.competitor-table__domain {
+  color: var(--snx-color-text-secondary);
+  font-size: 0.875rem;
+  font-family: monospace;
+}
+
+.competitor-table__num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.competitor-table th.competitor-table__num,
+.competitor-table td.competitor-table__num {
+  text-align: center;
+}
+
+/* Upgrade banner — shown in place of SOV + Competitor Breakdown on free tier.
+ * Matches the settings__upgrade-banner pattern used elsewhere in the app. */
+.citations-upgrade-banner {
+  padding: 14px 16px;
+  background: rgba(229, 62, 46, 0.06);
+  border: 1px solid rgba(229, 62, 46, 0.2);
+  border-radius: 8px;
+}
+
+.citations-upgrade-banner__text {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--snx-color-accent-hover);
+  margin: 0 0 4px 0;
+}
+
+.citations-upgrade-banner__cta {
+  font-size: 0.8rem;
+  color: var(--snx-color-text-secondary);
+  margin: 0;
+}
+
+/* ----------------------------------------------------------------------
+ * Brand pill — appears in the Brand column of the citations table.
+ * "Your brand" reads in 97 Red so the user's eye finds their own brand
+ * citations at a glance. Competitor pills use a neutral charcoal-on-stone
+ * treatment.
+ * ---------------------------------------------------------------------- */
+.brand-pill {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.brand-pill--us {
+  background-color: rgba(229, 62, 46, 0.12);
+  color: var(--snx-color-accent-hover);
+}
+
+.brand-pill--competitor {
+  background-color: var(--snx-color-surface);
+  color: var(--snx-color-text-primary);
+}
+
+/* Market column in citations table — secondary information, slightly
+ * smaller and muted */
+.citations-table__market {
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-secondary);
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------------
+ * V3 — AI Response Detail
+ *
+ * Per-row chevron toggle that opens an expanded detail panel showing the
+ * AI's response excerpt + related queries. Pattern: the parent row stays
+ * unchanged; an additional <tr> renders directly underneath when expanded.
+ * ---------------------------------------------------------------------- */
+
+/* Chevron column header + cell — narrow, just enough for the icon */
+.citations-table__chevron-col,
+.citations-table__chevron-cell {
+  width: 32px;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+}
+
+/* Chevron button itself — looks like a subtle icon, not a heavy button.
+ * Right-pointing arrow that rotates 90° when expanded so it points down. */
+.citations-table__chevron {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--snx-color-text-secondary);
+  font-size: 0.875rem;
+  padding: 0.25rem;
+  border-radius: var(--snx-radius-sm);
+  transition: transform 0.18s ease, color 0.15s ease, background-color 0.15s ease;
+  /* Slight transform-origin tweak so the rotation pivots cleanly on the icon center */
+  transform-origin: center;
+}
+
+.citations-table__chevron:hover {
+  color: var(--snx-color-text-primary);
+  background-color: var(--snx-color-accent-light);
+}
+
+.citations-table__chevron:focus-visible {
+  outline: 2px solid var(--snx-color-accent);
+  outline-offset: 1px;
+}
+
+.citations-table__chevron.is-open {
+  transform: rotate(90deg);
+  color: var(--snx-color-accent-hover);
+}
+
+/* When a row is expanded, give the parent <tr> a subtle treatment so it
+ * visually pairs with the detail row that follows it. */
+.citations-table__row--expanded > td {
+  background-color: var(--snx-color-accent-light);
+}
+
+/* The detail row itself — spans the full table width, gets a tinted
+ * background, and reads as "this content belongs to the row above." */
+.citations-table__detail-row > td {
+  background-color: var(--snx-color-accent-light);
+  border-bottom: 1px solid var(--snx-color-surface);
+}
+
+.citations-table__detail-cell {
+  padding: 0 !important; /* Override the table cell padding so the inner
+                            * .citation-detail panel can manage its own
+                            * spacing without inheriting the cell's. */
+}
+
+/* The detail content panel inside the expanded row */
+.citation-detail {
+  padding: var(--snx-space-md) var(--snx-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-md);
+}
+
+.citation-detail__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.citation-detail__label {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--snx-color-text-secondary);
+  font-weight: 700;
+}
+
+/* Query context line above the blurb — reminds the reader which question
+ * produced this answer, so "what AI said" reads as a response, not a fragment. */
+.citation-detail__query-context {
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-secondary);
+  line-height: 1.4;
+}
+
+.citation-detail__query-text {
+  color: var(--snx-color-text-primary);
+  font-weight: 600;
+}
+
+/* The cited brand/competitor, bolded inline within the blurb so the reader's
+ * eye lands on why this citation matters. */
+.citation-detail__brand {
+  font-weight: 700;
+  color: var(--snx-color-accent-hover);
+}
+
+/* The AI excerpt — styled like a quote because that's what it is,
+ * with a left edge stripe in the brand accent so it visually anchors
+ * as "an AI engine said this." */
+.citation-detail__excerpt {
+  margin: 0;
+  padding: var(--snx-space-sm) var(--snx-space-md);
+  background-color: var(--snx-color-bg-secondary);
+  border-left: 3px solid var(--snx-color-accent);
+  border-radius: 0 var(--snx-radius-sm) var(--snx-radius-sm) 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--snx-color-text-primary);
+  font-style: normal; /* Override default <blockquote> italics — AI
+                       * responses are typically not styled as quotes
+                       * in the wild and italics hurt readability. */
+}
+
+/* Related queries chips — small pill buttons, non-interactive for now.
+ * Could become clickable in V3.1 to filter to that query. */
+.citation-detail__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--snx-space-sm);
+}
+
+.citation-detail__chip {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-primary);
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .citations-stats {
+    grid-template-columns: 1fr;
+  }
+  .citations-filter__group--right {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .citations-table__query {
+    max-width: 200px;
+  }
+  .sov__legend {
+    flex-direction: column;
+    gap: var(--snx-space-sm);
+  }
+}
+
+/* ── Share of Voice Trend Chart ─────────────────────────────────────────────── */
+
+.sov-trend {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sov-trend__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.sov-trend__axis-label {
+  font-size: 9px;
+  fill: var(--snx-color-text-muted, #888);
+  font-family: var(--snx-font-body);
+}
+
+.sov-trend__legend {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 20px;
+  padding: 0 4px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.sov-trend__legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sov-trend__legend-swatch {
+  display: inline-block;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.sov-trend__legend-label {
+  font-size: 0.825rem;
+  color: var(--snx-color-text-primary);
+  font-weight: 500;
+}
+
+.sov-trend__legend-pct {
+  font-size: 0.825rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sov-trend__empty {
+  font-size: 0.875rem;
+  color: var(--snx-color-text-muted);
+  padding: 24px 0;
+  text-align: center;
+}
+
+/* ── Grouped citation rows (co-mention view) ── */
+
+.citations-table__engines {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.citations-table__types {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.citations-table__brand-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.citations-table__also {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.citations-table__also-label {
+  font-size: 0.66rem;
+  color: rgba(10, 23, 23, 0.55);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.citations-table__also-chip {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0 7px;
+  border: 1px solid;
+  border-radius: 999px;
+  background: transparent;
+  white-space: nowrap;
+}

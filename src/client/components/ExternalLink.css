@@ -1,0 +1,91 @@
+/* Confirmation shown before leaving Palomar Monitor for a third-party site.
+ * See ExternalLink.tsx for why this exists rather than a plain target=_blank.
+ */
+
+.extlink__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(10, 23, 23, 0.55);
+}
+
+.extlink__dialog {
+  width: 100%;
+  max-width: 26rem;
+  padding: 1.25rem 1.5rem 1.1rem;
+  background: var(--snx-neutral-50);
+  border: 1px solid var(--snx-neutral-200);
+  border-radius: var(--snx-radius-md);
+  box-shadow: 0 12px 32px rgba(5, 12, 12, 0.28);
+  font-family: var(--snx-font-body);
+}
+
+.extlink__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--snx-font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--snx-neutral-700);
+}
+
+.extlink__body {
+  margin: 0 0 0.4rem;
+  font-size: 0.875rem;
+  color: var(--snx-neutral-600);
+}
+
+/* The destination host, which is the whole point of the dialog — the customer
+   should be able to read where they are going without parsing a long URL. */
+.extlink__host {
+  margin: 0 0 0.6rem;
+  padding: 0.4rem 0.6rem;
+  background: var(--snx-neutral-100);
+  border-radius: var(--snx-radius-sm, 4px);
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: var(--snx-neutral-700);
+  overflow-wrap: anywhere;
+}
+
+.extlink__note {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--snx-neutral-500);
+}
+
+.extlink__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.extlink__btn {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--snx-radius-sm, 4px);
+  font-family: var(--snx-font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.extlink__btn--cancel {
+  background: transparent;
+  border: 1px solid var(--snx-neutral-300);
+  color: var(--snx-neutral-600);
+}
+
+.extlink__btn--go {
+  background: var(--snx-color-accent-hover);
+  border: 1px solid var(--snx-color-accent);
+  color: var(--snx-neutral-50);
+}
+
+.extlink__btn:focus-visible {
+  outline: 2px solid var(--snx-neutral-700);
+  outline-offset: 2px;
+}

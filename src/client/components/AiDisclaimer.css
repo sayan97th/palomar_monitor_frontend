@@ -1,0 +1,38 @@
+/* AI-generated content notice.
+ *
+ * Deliberately quiet. This has to be present on every screen that shows model
+ * output, so it appears often — styled loud it would be noise people learn to
+ * skip, which defeats the requirement it exists to satisfy. Muted text on a
+ * neutral ground, one shade above the surface it sits on.
+ */
+
+.ai-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0;
+  color: var(--snx-neutral-500);
+  font-family: var(--snx-font-body);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.ai-disclaimer__icon {
+  flex: 0 0 auto;
+  color: var(--snx-neutral-400);
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+
+/* Next to the quoted model output itself. */
+.ai-disclaimer--inline {
+  margin-top: 0.4rem;
+}
+
+/* At the top of a view, before anything is expanded. */
+.ai-disclaimer--banner {
+  margin: 0 0 var(--snx-space-md);
+  padding: 0.5rem 0.75rem;
+  background: var(--snx-neutral-100);
+  border-radius: var(--snx-radius-md);
+}

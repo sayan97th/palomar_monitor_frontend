@@ -1,0 +1,495 @@
+/* =============================================================================
+ * Setup Wizard — full-screen onboarding flow shown before first scan.
+ * ============================================================================= */
+
+.wizard {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 48px 24px;
+  background: var(--snx-color-bg-primary);
+}
+
+/* Progress bar */
+.wizard__progress {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 560px;
+}
+
+.wizard__progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+
+.wizard__progress-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  width: 100%;
+  height: 2px;
+  background: var(--snx-color-surface-strong);
+  z-index: 0;
+}
+
+.wizard__progress-step.is-done::after {
+  background: var(--snx-color-accent);
+}
+
+.wizard__progress-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--snx-color-bg-secondary);
+  border: 2px solid var(--snx-color-surface-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--snx-color-text-muted);
+  position: relative;
+  z-index: 1;
+}
+
+.wizard__progress-step.is-active .wizard__progress-dot {
+  background: var(--snx-color-accent-hover);
+  border-color: var(--snx-color-accent);
+  color: #fff;
+}
+
+.wizard__progress-step.is-done .wizard__progress-dot {
+  background: var(--snx-color-accent-hover);
+  border-color: var(--snx-color-accent);
+  color: #fff;
+}
+
+.wizard__progress-label {
+  font-size: 0.7rem;
+  color: var(--snx-color-text-muted);
+  margin-top: 6px;
+  white-space: nowrap;
+}
+
+.wizard__progress-step.is-active .wizard__progress-label {
+  color: var(--snx-color-text-primary);
+  font-weight: 600;
+}
+
+/* Card */
+.wizard__card {
+  background: var(--snx-color-bg-secondary);
+  border-radius: var(--snx-radius-lg);
+  border: 1px solid var(--snx-color-surface);
+  padding: 48px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 2px 16px rgba(10, 23, 23,0.07);
+}
+
+/* Step container */
+.wizard__step {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Welcome logo */
+.wizard__welcome-logo {
+  font-family: var(--snx-font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--snx-color-accent);
+  letter-spacing: -1px;
+}
+
+/* Typography */
+.wizard__title {
+  font-family: var(--snx-font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--snx-color-text-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.wizard__subtitle {
+  font-size: 1rem;
+  color: var(--snx-color-text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.wizard__body {
+  font-size: 0.9rem;
+  color: var(--snx-color-text-secondary);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Form fields */
+.wizard__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wizard__label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--snx-color-text-primary);
+}
+
+.wizard__required {
+  color: var(--snx-color-accent-hover);
+}
+
+.wizard__input {
+  padding: 10px 14px;
+  border: 1.5px solid var(--snx-color-surface-strong);
+  border-radius: var(--snx-radius-md);
+  font-size: 0.9rem;
+  font-family: var(--snx-font-body);
+  color: var(--snx-color-text-primary);
+  background: var(--snx-color-bg-primary);
+  transition: border-color 0.15s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Visible 2px ring — a 1px border-color change alone fails WCAG 1.4.11 */
+.wizard__input:focus {
+  outline: 2px solid var(--snx-color-accent);
+  outline-offset: 1px;
+  border-color: var(--snx-color-accent);
+}
+
+.wizard__input--inline {
+  flex: 1;
+  min-width: 0;
+}
+
+.wizard__input--kw {
+  flex: 2;
+  min-width: 0;
+}
+
+.wizard__hint {
+  font-size: 0.75rem;
+  color: var(--snx-color-text-muted);
+}
+
+.wizard__select {
+  padding: 10px 12px;
+  border: 1.5px solid var(--snx-color-surface-strong);
+  border-radius: var(--snx-radius-md);
+  font-size: 0.85rem;
+  font-family: var(--snx-font-body);
+  color: var(--snx-color-text-primary);
+  background: var(--snx-color-bg-primary);
+  cursor: pointer;
+}
+
+/* Competitor list */
+.wizard__comp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wizard__comp-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: var(--snx-color-bg-tertiary);
+  border-radius: var(--snx-radius-md);
+  gap: 12px;
+}
+
+.wizard__comp-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.wizard__comp-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--snx-color-text-primary);
+}
+
+.wizard__comp-domain {
+  font-size: 0.75rem;
+  color: var(--snx-color-text-muted);
+}
+
+.wizard__comp-remove {
+  all: unset;
+  cursor: pointer;
+  color: var(--snx-color-text-muted);
+  font-size: 0.75rem;
+  padding: 4px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.wizard__comp-remove:hover {
+  color: var(--snx-color-accent-hover);
+  background: rgba(229, 62, 46,0.06);
+}
+
+.wizard__comp-add {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Keyword list */
+.wizard__kw-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wizard__kw-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--snx-color-bg-tertiary);
+  border-radius: var(--snx-radius-md);
+}
+
+.wizard__kw-text {
+  flex: 1;
+  font-size: 0.875rem;
+  color: var(--snx-color-text-primary);
+  min-width: 0;
+}
+
+.wizard__kw-priority {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.wizard__kw-priority--critical { background: #fbe3e1; color: #c73628; }
+.wizard__kw-priority--high     { background: #fbe6bf; color: #8a6410; }
+.wizard__kw-priority--medium   { background: #f0f0ef; color: #546264; }
+.wizard__kw-priority--low      { background: #eef2ea; color: #3d6b47; }
+
+.wizard__kw-add {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Error */
+.wizard__error {
+  font-size: 0.825rem;
+  color: var(--snx-color-accent-hover);
+  margin: 0;
+  padding: 8px 12px;
+  background: rgba(229, 62, 46,0.06);
+  border-radius: var(--snx-radius-md);
+  border-left: 3px solid var(--snx-color-accent);
+}
+
+/* Buttons */
+.wizard__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.wizard__actions--center {
+  justify-content: center;
+}
+
+.wizard__btn {
+  padding: 10px 22px;
+  border-radius: var(--snx-radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--snx-font-display);
+  cursor: pointer;
+  border: none;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.wizard__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.wizard__btn--primary {
+  background: var(--snx-color-accent-hover);
+  color: #fff;
+}
+
+.wizard__btn--primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.wizard__btn--ghost {
+  background: transparent;
+  color: var(--snx-color-text-secondary);
+  border: 1.5px solid var(--snx-color-surface-strong);
+}
+
+.wizard__btn--ghost:hover:not(:disabled) {
+  background: var(--snx-color-bg-tertiary);
+}
+
+.wizard__btn--add {
+  background: var(--snx-color-bg-tertiary);
+  color: var(--snx-color-text-primary);
+  border: 1.5px solid var(--snx-color-surface-strong);
+  white-space: nowrap;
+}
+
+.wizard__btn--add:hover:not(:disabled) {
+  background: var(--snx-color-surface);
+}
+
+/* Done step */
+.wizard__step--done {
+  text-align: center;
+  align-items: center;
+}
+
+.wizard__done-check {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #e4ecdf;
+  color: #3d6b47;
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wizard__scan-box {
+  width: 100%;
+  background: var(--snx-color-bg-tertiary);
+  border-radius: var(--snx-radius-md);
+  padding: 20px 24px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wizard__scan-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--snx-color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+.wizard__scan-cmd {
+  display: block;
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--snx-color-text-primary);
+  padding: 10px 14px;
+  background: var(--snx-color-bg-secondary);
+  border-radius: var(--snx-radius-md);
+  border: 1px solid var(--snx-color-surface-strong);
+}
+
+.wizard__scan-hint {
+  font-size: 0.8rem;
+  color: var(--snx-color-text-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Scan-mode selection cards (persona-driven prompts) ── */
+
+.wizard__mode-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 8px 0 16px;
+}
+
+.wizard__mode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 16px 18px;
+  background: var(--snx-color-bg-secondary);
+  border: 2px solid var(--snx-color-surface-strong);
+  border-radius: var(--snx-radius-md);
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.wizard__mode-card:hover {
+  border-color: var(--snx-color-text-muted);
+}
+
+.wizard__mode-card.is-selected {
+  border-color: var(--snx-color-brand, #e53e2e);
+  background: var(--snx-color-bg-primary);
+}
+
+.wizard__mode-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--snx-color-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wizard__mode-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--snx-color-brand, #e53e2e);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+
+.wizard__mode-desc {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--snx-color-text-muted);
+}
+
+.wizard__kw-custom {
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--snx-color-text-muted);
+}

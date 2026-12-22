@@ -1,0 +1,133 @@
+/* User picker —
+ * Anchored absolute below a trigger button. Light theme to match the
+ * rest of the app. Dark theme support
+ * would require theme-aware overrides.
+ */
+.user-picker {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 50;
+  width: 280px;
+  background-color: #ffffff;
+  color: var(--snx-color-text-primary);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: var(--snx-radius-md);
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.18),
+              0 4px 8px -2px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: userPickerIn 0.12s ease-out;
+}
+
+@keyframes userPickerIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-picker__search-wrap {
+  padding: var(--snx-space-sm);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.user-picker__search {
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.875rem;
+  color: var(--snx-color-text-primary);
+  background: #fff;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.user-picker__search:focus-visible {
+  /* A border-colour change alone was the only focus cue here, which is weak
+     and invisible to anyone who cannot distinguish the two reds. */
+  outline: var(--snx-focus-ring-width) solid var(--snx-focus-ring-color);
+  outline-offset: var(--snx-focus-ring-offset);
+}
+
+.user-picker__search:focus {
+  border-color: var(--snx-color-accent);
+  box-shadow: 0 0 0 2px var(--snx-color-accent-tint);
+}
+
+.user-picker__list {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+/* Items are <button>s (keyboard accessible), so reset button chrome and
+ * stretch to full row width. */
+.user-picker__item {
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
+  transition: background-color 0.1s ease;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+
+.user-picker__item:last-child {
+  border-bottom: none;
+}
+
+.user-picker__item:hover {
+  background-color: var(--snx-color-accent-light);
+}
+
+.user-picker__item:focus-visible {
+  outline: 2px solid var(--snx-color-accent);
+  outline-offset: -2px;
+}
+
+.user-picker__item.is-current {
+  background-color: var(--snx-color-accent-tint);
+  font-weight: 600;
+}
+
+.user-picker__item--unassign {
+  color: var(--snx-color-text-muted);
+  font-style: italic;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.user-picker__name {
+  color: var(--snx-color-text-primary);
+  font-weight: 500;
+}
+
+.user-picker__item--unassign .user-picker__name {
+  color: var(--snx-color-text-muted);
+}
+
+.user-picker__user-name {
+  font-size: 0.75rem;
+  color: var(--snx-color-text-muted);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+.user-picker__empty {
+  padding: var(--snx-space-md);
+  text-align: center;
+  color: var(--snx-color-text-muted);
+  font-style: italic;
+  font-size: 0.875rem;
+}

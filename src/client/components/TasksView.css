@@ -1,0 +1,465 @@
+/* Tasks view container */
+.tasks-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-lg);
+}
+
+/* Summary stats row */
+.tasks-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--snx-space-lg);
+}
+
+.tasks-stat {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+  padding: var(--snx-space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Clickable now — works as a state filter toggle */
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: all 0.15s ease;
+}
+
+.tasks-stat:hover {
+  border-color: var(--snx-color-accent);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.08);
+}
+
+.tasks-stat.is-active {
+  border-color: var(--snx-color-accent);
+  background-color: var(--snx-color-accent-light);
+  box-shadow: 0 0 0 2px var(--snx-color-accent);
+}
+
+/* The high-impact card no longer has permanent teal — instead it tiers
+ * based on count: green for 0-5, amber for 6-15, red for 16+. The
+ * "tier-clear" variant (count = 0) swaps to a positive "all clear"
+ * message and gets disabled (clicking would filter to nothing).
+ */
+.tasks-stat--highlight {
+  /* Marker class only — actual coloring comes from the tier classes below. */
+}
+
+.tasks-stat--highlight:disabled {
+  cursor: default;
+  opacity: 1; /* Don't fade the "all clear" state — it's positive, not unavailable */
+}
+
+.tasks-stat--highlight:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Tier colors map to 97th Floor's brand palette:
+ *   clear   = Sage     (#5a7048)  — calm/good
+ *   ok      = Stone    (#546264)  — neutral/informational
+ *   warning = Citrine  (#ecaa17)  — caution
+ *   critical= 97 Red   (#e53e2e)  — alert (uses --snx-color-accent)
+ *
+ * Citrine is light enough that the value color uses Citrine -1 (#ecaa17)
+ * for legibility; the background tint uses the lighter base. */
+
+/* Tier: clear (0 high-impact open) — Sage */
+.tasks-stat--tier-clear {
+  border-color: #5a7048;
+  background-color: rgba(90, 112, 72, 0.16);
+}
+
+.tasks-stat--tier-clear .tasks-stat__value,
+.tasks-stat--tier-clear .tasks-stat__label {
+  color: #5a7048; /* Sage -2 for legibility */
+}
+
+/* Tier: ok (1-5 high-impact open) — Stone */
+.tasks-stat--tier-ok {
+  border-color: #546264;
+  background-color: rgba(84, 98, 100, 0.18);
+}
+
+.tasks-stat--tier-ok .tasks-stat__value {
+  color: #546264; /* Stone -2 for legibility */
+}
+
+.tasks-stat--tier-ok:hover {
+  border-color: #7e8889; /* Stone -1 */
+  background-color: rgba(84, 98, 100, 0.28);
+}
+
+.tasks-stat--tier-ok.is-active {
+  border-color: #7e8889;
+  background-color: rgba(84, 98, 100, 0.32);
+  box-shadow: 0 0 0 2px #7e8889;
+}
+
+/* Tier: warning (6-15 high-impact open) — Citrine */
+.tasks-stat--tier-warning {
+  border-color: #ecaa17;
+  background-color: rgba(236, 170, 23, 0.30);
+}
+
+.tasks-stat--tier-warning .tasks-stat__value {
+  color: #dc7906; /* Citrine -2 for contrast on light bg */
+}
+
+.tasks-stat--tier-warning:hover {
+  border-color: #ecaa17; /* Citrine -1 */
+  background-color: rgba(236, 170, 23, 0.45);
+}
+
+.tasks-stat--tier-warning.is-active {
+  border-color: #ecaa17;
+  background-color: rgba(236, 170, 23, 0.50);
+  box-shadow: 0 0 0 2px #ecaa17;
+}
+
+/* Tier: critical (16+ high-impact open) — 97 Red */
+.tasks-stat--tier-critical {
+  border-color: #e53e2e;
+  background-color: rgba(229, 62, 46, 0.10);
+}
+
+.tasks-stat--tier-critical .tasks-stat__value {
+  color: #e53e2e;
+}
+
+.tasks-stat--tier-critical:hover {
+  border-color: #c73628; /* Red -1 */
+  background-color: rgba(229, 62, 46, 0.16);
+}
+
+.tasks-stat--tier-critical.is-active {
+  border-color: #c73628;
+  background-color: rgba(229, 62, 46, 0.18);
+  box-shadow: 0 0 0 2px #c73628;
+}
+
+.tasks-stat__value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--snx-color-text-primary);
+  line-height: 1.1;
+}
+
+/* The high-impact card's value color is handled by the tier classes
+ * above (--tier-clear / --tier-ok / --tier-warning / --tier-critical).
+ * No separate --highlight override here. */
+
+.tasks-stat__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--snx-color-text-secondary);
+  font-weight: 600;
+  margin-top: var(--snx-space-xs);
+}
+
+/* Filter bar */
+.tasks-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-sm);
+  padding: var(--snx-space-md) var(--snx-space-lg);
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+}
+
+.tasks-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--snx-space-sm);
+}
+
+.tasks-filter__label {
+  font-size: 0.875rem;
+  color: var(--snx-color-text-secondary);
+  font-weight: 600;
+  margin-right: var(--snx-space-xs);
+  min-width: 60px;
+}
+
+.tasks-filter__btn {
+  background: transparent;
+  border: 1px solid var(--snx-color-surface);
+  color: var(--snx-color-text-secondary);
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tasks-filter__btn:hover {
+  border-color: var(--snx-color-accent);
+  color: var(--snx-color-text-primary);
+}
+
+.tasks-filter__btn.is-active {
+  background-color: var(--snx-color-accent-hover);
+  border-color: var(--snx-color-accent);
+  color: #fff;
+}
+
+/* Task card grid */
+.tasks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--snx-space-md);
+}
+
+.task-card {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-left: 4px solid var(--snx-color-text-secondary);
+  border-radius: var(--snx-radius-lg);
+  padding: var(--snx-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-md);
+}
+
+/* State-driven left-edge accent */
+.task-card--open        { border-left-color: var(--snx-color-accent); }
+.task-card--in_progress { border-left-color: #ecaa17; } /* Citrine -1 */
+.task-card--resolved    { border-left-color: #5a7048; opacity: 0.85; } /* Sage */
+
+.task-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--snx-space-sm);
+}
+
+.task-card__header-right {
+  display: flex;
+  gap: var(--snx-space-xs);
+  flex-wrap: wrap;
+}
+
+.task-card__body {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--snx-color-text-primary);
+}
+
+/* Assignee section */
+.task-card__assignee {
+  display: flex;
+  align-items: center;
+  gap: var(--snx-space-sm);
+  font-size: 0.8125rem;
+  padding-top: var(--snx-space-sm);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  flex-wrap: wrap;
+}
+
+.task-card__assignee-label {
+  color: var(--snx-color-text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-size: 0.6875rem;
+}
+
+.task-card__assignee-name {
+  color: var(--snx-color-text-primary);
+  font-weight: 500;
+}
+
+.task-card__assignee-empty {
+  color: var(--snx-color-text-secondary);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.task-card__assignee-action {
+  margin-left: auto;
+  position: relative;
+}
+
+/* Action buttons */
+.task-card__actions {
+  display: flex;
+  gap: var(--snx-space-sm);
+  flex-wrap: wrap;
+}
+
+.task-card__btn {
+  background: transparent;
+  border: 1px solid var(--snx-color-surface);
+  color: var(--snx-color-text-secondary);
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.task-card__btn:hover:not(:disabled) {
+  border-color: var(--snx-color-accent);
+  color: var(--snx-color-text-primary);
+  background-color: var(--snx-color-accent-light);
+}
+
+.task-card__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.task-card__btn--primary {
+  background-color: var(--snx-color-accent-hover);
+  border-color: var(--snx-color-accent);
+  color: #fff;
+}
+
+.task-card__btn--primary:hover:not(:disabled) {
+  /* The resting fill is now accent-hover, so the hover must go a step deeper
+     or there would be no visible hover at all. */
+  background-color: var(--snx-color-accent-pressed);
+  border-color: var(--snx-color-accent-pressed);
+  color: #fff;
+}
+
+.task-card__btn--small {
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+}
+
+/* Pending state — subtle visual cue while a PATCH is in flight */
+.task-card.is-pending {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.task-card.is-pending .task-card__btn {
+  cursor: progress;
+}
+
+/* Task type badges (per task_type choice value) */
+.task-type {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Task type badges — mapped to 97F brand palette.
+ * AI Optimization gets 97 Red specifically (reinforces AIO-forward positioning).
+ * The others get distinct brand-accent colors. */
+
+.task-type--seo_optimization {
+  background-color: rgba(90, 112, 72, 0.25); /* Sage */
+  color: #5a7048; /* Sage -2 */
+}
+
+.task-type--content_update {
+  background-color: rgba(84, 98, 100, 0.30); /* Iris */
+  color: #546264; /* Iris -2 darkened */
+}
+
+.task-type--keyword_research {
+  background-color: rgba(236, 170, 23, 0.40); /* Citrine */
+  color: #dc7906; /* Citrine -2 */
+}
+
+.task-type--technical_audit {
+  background-color: rgba(10, 23, 23, 0.10); /* Charcoal +1 tint */
+  color: #2b3c40; /* Charcoal +1 */
+}
+
+.task-type--ai_optimization {
+  background-color: rgba(84, 98, 100, 0.30); /* Stone — matches AIO score color */
+  color: #2b3c40; /* Stone -2 */
+}
+
+/* Impact badges */
+.impact-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.impact-high {
+  background-color: var(--snx-color-error-light);
+  color: var(--snx-color-accent-hover);
+}
+
+.impact-medium {
+  background-color: var(--snx-color-warning-light);
+  color: #dc7906; /* Citrine -2 */
+}
+
+.impact-low {
+  background-color: rgba(10, 23, 23, 0.08);
+  color: var(--snx-color-text-muted);
+}
+
+/* State badges */
+.state-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.state-open {
+  background-color: var(--snx-color-accent-tint);
+  color: var(--snx-color-accent-hover);
+}
+
+.state-in_progress {
+  background-color: var(--snx-color-warning-light);
+  color: #dc7906; /* Citrine -2 */
+}
+
+.state-resolved {
+  background-color: var(--snx-color-success-light);
+  color: #5a7048; /* Sage -2 — for legibility on light bg */
+}
+
+.muted {
+  color: var(--snx-color-text-secondary);
+  font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .tasks-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tasks-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .tasks-stats {
+    grid-template-columns: 1fr;
+  }
+  .task-card__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

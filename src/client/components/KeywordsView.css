@@ -1,0 +1,978 @@
+/* Keywords view container */
+.keywords-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-lg);
+}
+
+/* Summary stats row */
+.kw-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--snx-space-lg);
+}
+
+.kw-stat {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+  padding: var(--snx-space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.kw-stat__value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--snx-color-accent);
+  line-height: 1.1;
+  word-break: break-word;
+}
+
+.kw-stat__sub {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--snx-color-text-secondary);
+}
+
+.kw-stat__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--snx-color-text-secondary);
+  font-weight: 600;
+  margin-top: var(--snx-space-xs);
+}
+
+/* Technical SEO signals section */
+.kw-technical-seo__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+  color: var(--snx-color-text-secondary);
+  margin-bottom: var(--snx-space-sm);
+}
+
+.kw-technical-seo__gauges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--snx-space-lg);
+}
+
+/* Each gauge is a self-contained card matching .kw-stat */
+.kw-technical-gauge {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+  padding: var(--snx-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-md);
+}
+
+.kw-technical-gauge__top {
+  display: flex;
+  align-items: center;
+  gap: var(--snx-space-md);
+}
+
+.kw-technical-gauge__scores {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.kw-technical-gauge__label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--snx-color-text-primary);
+  line-height: 1.2;
+}
+
+.kw-technical-gauge__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.125rem;
+}
+
+.kw-technical-gauge__tier {
+  display: inline-block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.kw-technical-gauge__tier--strong {
+  background-color: var(--snx-color-success-light);
+  color: #5a7048;
+}
+
+.kw-technical-gauge__tier--ok {
+  background-color: rgba(253, 206, 122, 0.3);
+  color: #8a6410;
+}
+
+.kw-technical-gauge__tier--weak {
+  background-color: var(--snx-color-error-light);
+  color: var(--snx-color-accent-hover);
+}
+
+.kw-technical-gauge__tier--no-data {
+  background-color: rgba(10, 23, 23, 0.08);
+  color: var(--snx-color-text-muted);
+}
+
+.kw-technical-gauge__source {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--snx-color-text-muted);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--snx-color-surface);
+  white-space: nowrap;
+}
+
+.kw-technical-gauge__weight {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--snx-color-text-muted);
+}
+
+.kw-technical-gauge__context {
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-secondary);
+  line-height: 1.5;
+  margin: 0;
+  padding-top: var(--snx-space-sm);
+  border-top: 1px solid var(--snx-color-surface);
+}
+
+@media (max-width: 1024px) {
+  .kw-technical-seo__gauges {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Priority breakdown bars */
+.kw-priority-bars {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+  padding: var(--snx-space-lg);
+}
+
+.kw-priority-bars__label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--snx-color-text-secondary);
+  font-weight: 600;
+  margin-bottom: var(--snx-space-md);
+}
+
+.kw-priority-bars__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--snx-space-md);
+}
+
+.kw-priority-bar__row {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.375rem;
+}
+
+.kw-priority-bar__count {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--snx-color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kw-priority-bar__track {
+  height: 6px;
+  background-color: var(--snx-color-bg-primary);
+  border-radius: var(--snx-radius-sm);
+  overflow: hidden;
+}
+
+.kw-priority-bar__fill {
+  height: 100%;
+  border-radius: var(--snx-radius-sm);
+  transition: width 0.3s ease;
+}
+
+.priority-fill-critical { background-color: #e53e2e; } /* 97 Red */
+.priority-fill-high     { background-color: #ecaa17; } /* Citrine -1 */
+.priority-fill-medium   { background-color: #3b82f6; }
+.priority-fill-low      { background-color: #546264; }
+
+/* Filter bar */
+.kw-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-sm);
+  padding: var(--snx-space-md) var(--snx-space-lg);
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+}
+
+.kw-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--snx-space-sm);
+}
+
+.kw-filter__label {
+  font-size: 0.875rem;
+  color: var(--snx-color-text-secondary);
+  font-weight: 600;
+  margin-right: var(--snx-space-xs);
+  min-width: 70px;
+}
+
+.kw-filter__btn {
+  background: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  color: var(--snx-color-text-secondary);
+  padding: 0.375rem 0.875rem;
+  border-radius: var(--snx-radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.kw-filter__btn:hover {
+  border-color: var(--snx-color-accent);
+  color: var(--snx-color-text-primary);
+}
+
+.kw-filter__btn.is-active {
+  background-color: var(--snx-color-accent-hover);
+  border-color: var(--snx-color-accent);
+  color: #fff;
+}
+
+/* Keywords table */
+.kw-table-wrap {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-lg);
+  padding: var(--snx-space-lg);
+  max-height: 600px;
+  display: flex;
+  flex-direction: column;
+  overflow-x: auto;
+}
+
+.kw-table-wrap .kw-table {
+  /* Inner scroll — see ScoresView.css scores-table-wrap for the same pattern */
+  display: block;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.kw-table-wrap .kw-table thead,
+.kw-table-wrap .kw-table tbody {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+
+.kw-table-wrap .kw-table thead {
+  position: sticky;
+  top: 0;
+  background-color: var(--snx-color-bg-secondary);
+  z-index: 1;
+}
+
+.kw-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.kw-table th,
+.kw-table td {
+  padding: var(--snx-space-sm);
+  text-align: left;
+  border-bottom: 1px solid var(--snx-color-surface);
+  vertical-align: middle;
+}
+
+.kw-table th {
+  font-weight: 600;
+  color: var(--snx-color-text-secondary);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.kw-table tr:hover td {
+  background-color: var(--snx-color-accent-light);
+}
+
+.kw-table__keyword {
+  font-weight: 500;
+  color: var(--snx-color-text-primary);
+  max-width: 360px;
+}
+
+.kw-num {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+}
+
+/*
+ * Specificity bump — same fix as scores-num. The general `.kw-table th, .kw-table td`
+ * rule beats a bare `.kw-num` class, so we need a higher-specificity selector to
+ * force right-align on the numeric columns (Rank and Volume).
+ */
+.kw-table th.kw-num,
+.kw-table td.kw-num {
+  text-align: right;
+}
+
+.muted {
+  color: var(--snx-color-text-secondary);
+  font-style: italic;
+}
+
+/* Sentiment badges */
+.sentiment-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.sentiment-positive {
+  background-color: var(--snx-color-success-light);
+  color: #5a7048; /* Sage -2 */
+}
+
+.sentiment-neutral {
+  background-color: rgba(10, 23, 23, 0.08);
+  color: var(--snx-color-text-muted);
+}
+
+.sentiment-negative {
+  background-color: var(--snx-color-error-light);
+  color: var(--snx-color-accent-hover);
+}
+
+/* AIO status pill (overrides bare ✓/✗ from overview to a pill in this view) */
+.kw-table .aio-status {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.kw-table .aio-status.present {
+  background-color: var(--snx-color-accent-tint);
+  color: var(--snx-color-accent-hover);
+}
+
+.kw-table .aio-status.absent {
+  background-color: rgba(10, 23, 23, 0.08);
+  color: var(--snx-color-text-muted);
+}
+
+/* ----------------------------------------------------------------------
+ * V3.1 — Per-keyword AI Overview panel
+ *
+ * Click the chevron at the start of a keyword row → row tints + a detail
+ * row renders directly below containing the keyword's AI Overview panel.
+ * Mirrors the V3.0 chevron pattern in CitationsView for visual consistency.
+ * ---------------------------------------------------------------------- */
+
+/* Chevron column header + cell — narrow, just enough for the icon */
+.kw-table__chevron-col,
+.kw-table__chevron-cell {
+  width: 32px;
+  padding-left: 0;
+  padding-right: 0;
+  text-align: center;
+}
+
+/* Chevron button — right-pointing, rotates 90° to down when expanded */
+.kw-table__chevron {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--snx-color-text-secondary);
+  font-size: 0.875rem;
+  padding: 0.25rem;
+  border-radius: var(--snx-radius-sm);
+  transition: transform 0.18s ease, color 0.15s ease, background-color 0.15s ease;
+  transform-origin: center;
+}
+
+.kw-table__chevron:hover {
+  color: var(--snx-color-text-primary);
+  background-color: var(--snx-color-accent-light);
+}
+
+.kw-table__chevron:focus-visible {
+  outline: 2px solid var(--snx-color-accent);
+  outline-offset: 1px;
+}
+
+.kw-table__chevron.is-open {
+  transform: rotate(90deg);
+  color: var(--snx-color-accent-hover);
+}
+
+/* Row tinting when expanded, plus the detail row that follows */
+.kw-table__row--expanded > td {
+  background-color: var(--snx-color-accent-light);
+}
+
+.kw-table__detail-row > td {
+  background-color: var(--snx-color-accent-light);
+  border-bottom: 1px solid var(--snx-color-surface);
+}
+
+.kw-table__detail-cell {
+  padding: 0 !important;
+}
+
+/* The AI Overview panel inside the expanded row */
+.kw-overview {
+  padding: var(--snx-space-lg) var(--snx-space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-lg);
+}
+
+.kw-overview__header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: var(--snx-space-sm);
+  border-bottom: 1px solid var(--snx-color-surface);
+}
+
+.kw-overview__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--snx-color-text-primary);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.kw-overview__subtitle {
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-secondary);
+}
+
+/* Each section inside the panel (engine cards, brands, related queries) */
+.kw-overview__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-sm);
+}
+
+.kw-overview__section-label {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--snx-color-text-secondary);
+  font-weight: 700;
+}
+
+/* Per-engine cards — vertical stack, one card per engine */
+.kw-overview__engine-cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--snx-space-sm);
+}
+
+.kw-engine-card {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: var(--snx-radius-md);
+  padding: var(--snx-space-md);
+}
+
+/* Cited engines get a subtle 97 Red left edge to draw the eye */
+.kw-engine-card--cited {
+  border-left: 3px solid var(--snx-color-accent);
+}
+
+/* Not-cited engines get a muted left edge so the row reads as "absent" */
+.kw-engine-card--not-cited {
+  border-left: 3px solid var(--snx-color-surface);
+  opacity: 0.85;
+}
+
+.kw-engine-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--snx-space-sm);
+  margin-bottom: var(--snx-space-sm);
+}
+
+/* Citation status pill — green for cited, muted for absent */
+.kw-engine-card__status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--snx-radius-sm);
+}
+
+.kw-engine-card__status--cited {
+  background-color: var(--snx-color-success-light);
+  color: #5a7048; /* Sage -2, matches the trend-improving badge */
+}
+
+.kw-engine-card__status--absent {
+  background-color: rgba(10, 23, 23, 0.08);
+  color: var(--snx-color-text-muted);
+}
+
+/* The excerpt blockquote — styled like the V3.0 citation excerpt */
+.kw-engine-card__excerpt {
+  margin: 0;
+  padding: var(--snx-space-sm) var(--snx-space-md);
+  background-color: var(--snx-color-bg-primary);
+  border-left: 3px solid var(--snx-color-accent);
+  border-radius: 0 var(--snx-radius-sm) var(--snx-radius-sm) 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--snx-color-text-primary);
+  font-style: normal;
+}
+
+.kw-engine-card__no-excerpt {
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-secondary);
+  font-style: italic;
+}
+
+/* Brand mention list — pill chips */
+.kw-overview__brand-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--snx-space-sm);
+}
+
+/* Related queries chips — same shape as V3.0 */
+.kw-overview__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--snx-space-sm);
+}
+
+.kw-overview__chip {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-primary);
+  font-weight: 500;
+}
+
+/* -----------------------------------------------------------------------
+ * Suggested Keywords section
+ * ----------------------------------------------------------------------- */
+.kw-suggestions {
+  background-color: var(--snx-color-bg-secondary);
+  border: 1px solid var(--snx-color-surface);
+  border-top: 3px solid #ecaa17; /* Citrine — "needs attention" */
+  border-radius: var(--snx-radius-lg);
+  padding: var(--snx-space-lg);
+}
+
+.kw-suggestions__header {
+  margin-bottom: var(--snx-space-md);
+}
+
+.kw-suggestions__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--snx-color-text-primary);
+  margin: 0 0 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: var(--snx-space-sm);
+}
+
+.kw-suggestions__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding: 0 0.375rem;
+  background-color: #ecaa17;
+  color: #0a1717;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.kw-suggestions__subtitle {
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-secondary);
+  margin: 0;
+}
+
+.kw-suggestions__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  height: 220px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  border-radius: var(--snx-radius-md);
+  border: 1px solid var(--snx-color-surface);
+}
+
+.kw-suggestion-row {
+  display: flex;
+  align-items: center;
+  gap: var(--snx-space-md);
+  padding: var(--snx-space-sm) var(--snx-space-md);
+  border-bottom: 1px solid var(--snx-color-surface);
+}
+
+.kw-suggestion-row:last-child {
+  border-bottom: none;
+}
+
+.kw-suggestion-row__keyword {
+  flex: 1;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--snx-color-text-primary);
+}
+
+.kw-suggestion-row__volume {
+  font-size: 0.8125rem;
+  color: var(--snx-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kw-suggestion-row__actions {
+  display: flex;
+  gap: var(--snx-space-sm);
+}
+
+.kw-suggestion-btn {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease;
+}
+
+.kw-suggestion-btn--approve {
+  background-color: var(--snx-color-success-light);
+  color: #5a7048;
+  border-color: #5a7048;
+}
+
+.kw-suggestion-btn--approve:hover {
+  background-color: #5a7048;
+  color: #fff;
+}
+
+.kw-suggestion-btn--reject {
+  background-color: transparent;
+  color: var(--snx-color-text-secondary);
+  border-color: var(--snx-color-surface);
+}
+
+.kw-suggestion-btn--reject:hover {
+  background-color: var(--snx-color-error-light);
+  color: var(--snx-color-accent-hover);
+  border-color: var(--snx-color-error);
+}
+
+/* -----------------------------------------------------------------------
+ * Add Keyword row + inline form
+ * ----------------------------------------------------------------------- */
+.kw-add-row {
+  display: flex;
+  align-items: center;
+}
+
+.kw-add-btn {
+  background: none;
+  border: 1px dashed var(--snx-color-surface-strong);
+  color: var(--snx-color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: var(--snx-radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.kw-add-btn:hover {
+  border-color: var(--snx-color-accent);
+  color: var(--snx-color-accent-hover);
+}
+
+.kw-add-form {
+  display: flex;
+  align-items: center;
+  gap: var(--snx-space-sm);
+  flex-wrap: wrap;
+}
+
+.kw-add-form__input {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.4375rem var(--snx-space-md);
+  border: 1px solid var(--snx-color-surface-strong);
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.9375rem;
+  color: var(--snx-color-text-primary);
+  background-color: var(--snx-color-bg-secondary);
+  outline: none;
+}
+
+.kw-add-form__input:focus-visible {
+  /* The box-shadow below is built on accent-light, which is 8% opacity red --
+     very nearly invisible. This is the actual indicator. */
+  outline: var(--snx-focus-ring-width) solid var(--snx-focus-ring-color);
+  outline-offset: var(--snx-focus-ring-offset);
+}
+
+.kw-add-form__input:focus {
+  border-color: var(--snx-color-accent);
+  box-shadow: 0 0 0 2px var(--snx-color-accent-light);
+}
+
+.kw-add-form__select {
+  padding: 0.4375rem var(--snx-space-md);
+  border: 1px solid var(--snx-color-surface-strong);
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.875rem;
+  color: var(--snx-color-text-primary);
+  background-color: var(--snx-color-bg-secondary);
+  cursor: pointer;
+}
+
+/* Visible 2px ring — a 1px border-color change alone fails WCAG 1.4.11 */
+.kw-add-form__select:focus {
+  outline: 2px solid var(--snx-color-accent);
+  outline-offset: 1px;
+  border-color: var(--snx-color-accent);
+}
+
+.kw-add-form__submit {
+  padding: 0.4375rem 1rem;
+  background-color: var(--snx-color-accent-hover);
+  color: #fff;
+  border: none;
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.kw-add-form__submit:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.kw-add-form__submit:not(:disabled):hover {
+  opacity: 0.85;
+}
+
+.kw-add-form__cancel {
+  padding: 0.4375rem 0.75rem;
+  background: none;
+  border: 1px solid var(--snx-color-surface-strong);
+  border-radius: var(--snx-radius-sm);
+  font-size: 0.875rem;
+  color: var(--snx-color-text-secondary);
+  cursor: pointer;
+}
+
+.kw-add-form__cancel:hover {
+  background-color: var(--snx-color-bg-tertiary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .kw-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kw-priority-bars__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .kw-stats {
+    grid-template-columns: 1fr;
+  }
+  .kw-priority-bars__list {
+    grid-template-columns: 1fr;
+  }
+  .kw-table__keyword {
+    max-width: 200px;
+  }
+  .kw-overview__engine-cards {
+    /* On narrow screens, stack stays single-column anyway, but make
+     * sure the engine card padding doesn't waste horizontal space. */
+  }
+}
+
+/* Deactivate button */
+.kw-table__action-col,
+.kw-table__action-cell {
+  width: 100px;
+  text-align: right;
+  padding-right: 12px;
+}
+
+.kw-deactivate-btn {
+  all: unset;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--snx-color-text-muted);
+  padding: 4px 10px;
+  border-radius: var(--snx-radius-md);
+  border: 1px solid var(--snx-color-surface-strong);
+  background: transparent;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+
+.kw-deactivate-btn:hover {
+  color: var(--snx-color-accent-hover);
+  border-color: var(--snx-color-accent);
+  background: rgba(229, 62, 46,0.05);
+}
+
+.kw-limit-banner {
+  padding: 10px 14px;
+  background: rgba(229, 62, 46,0.06);
+  border: 1px solid rgba(229, 62, 46,0.2);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.kw-limit-banner__text {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--snx-color-accent-hover);
+}
+
+.kw-limit-banner__upgrade {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--snx-color-content-secondary);
+  margin-top: 2px;
+}
+
+/* ── Custom scan question editor (persona-driven prompts) ── */
+
+.kw-custom-query__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.kw-custom-query__input {
+  flex: 1;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.85rem;
+  border: 1px solid rgba(10, 23, 23, 0.2);
+  border-radius: 6px;
+  background: #fff;
+  color: #2b3c40;
+}
+
+.kw-custom-query__input:focus {
+  /* Was `outline: none` with only a border-colour change to replace it. */
+  outline: var(--snx-focus-ring-width) solid var(--snx-focus-ring-color);
+  outline-offset: var(--snx-focus-ring-offset);
+  border-color: var(--snx-color-accent);
+}
+
+.kw-custom-query__save {
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid rgba(10, 23, 23, 0.25);
+  border-radius: 6px;
+  background: #fff;
+  color: #2b3c40;
+  cursor: pointer;
+}
+
+.kw-custom-query__save:hover {
+  border-color: #2b3c40;
+}
+
+.kw-custom-query__saved {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5a7048;
+  white-space: nowrap;
+}
+
+.kw-custom-query__error {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--snx-color-accent-hover);
+  white-space: nowrap;
+}
+
+.kw-custom-query__hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: rgba(10, 23, 23, 0.6);
+  line-height: 1.4;
+}
+
+/* Premium-only Keyword Trajectory lock (free tier) — the custom-question
+   editor above stays available; only the trend charts are gated. */
+.kw-trajectory-locked__body {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--snx-color-text-secondary, #546264);
+  line-height: 1.45;
+  padding: 12px 14px;
+  background: var(--snx-color-accent-light, rgba(229, 62, 46, 0.08));
+  border: 1px dashed var(--snx-color-border, #d1d4d1);
+  border-radius: var(--snx-radius-md, 8px);
+}
+.kw-trajectory-locked__body strong {
+  color: var(--snx-color-accent-hover, #c73628);
+}

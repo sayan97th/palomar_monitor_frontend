@@ -1,0 +1,186 @@
+<!--
+  Palomar Monitor: App Privacy Policy page. Plain static HTML only, with no external assets
+  and no inline event handlers. External anchors must carry
+  rel="noopener noreferrer nofollow".
+-->
+<div class="palomar-monitor-doc" lang="en">
+  <style>
+    .palomar-monitor-doc {
+      --ink: #2B2B2B;
+      --muted: #5F5F5F;
+      --paper: #FBFAF7;
+      --line: #E3DFD6;
+      --accent: #C8102E;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Source Serif 4", Cambria, Georgia, serif;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+      padding: 48px 24px 72px;
+    }
+    .palomar-monitor-doc__inner { max-width: 720px; margin: 0 auto; }
+    .palomar-monitor-doc h1, .palomar-monitor-doc h2 {
+      font-family: Manrope, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .palomar-monitor-doc h1 { font-size: 32px; margin: 0 0 4px; }
+    .palomar-monitor-doc h2 { font-size: 19px; margin: 36px 0 10px; }
+    .palomar-monitor-doc .eyebrow {
+      font-family: Manrope, "Helvetica Neue", Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 14px;
+    }
+    .palomar-monitor-doc .lede { color: var(--muted); margin: 0 0 8px; }
+    .palomar-monitor-doc a { color: var(--accent); }
+    .palomar-monitor-doc table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-family: Manrope, "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+    }
+    .palomar-monitor-doc th, .palomar-monitor-doc td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .palomar-monitor-doc thead th { color: var(--ink); font-weight: 600; }
+    .palomar-monitor-doc ul { padding-left: 20px; }
+    .palomar-monitor-doc li { margin: 6px 0; }
+    .palomar-monitor-doc .callout {
+      border-left: 3px solid var(--accent);
+      background: #fff;
+      padding: 14px 18px;
+      margin: 18px 0;
+    }
+    .palomar-monitor-doc hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0 20px; }
+    .palomar-monitor-doc footer { color: var(--muted); font-size: 14px; }
+  </style>
+
+  <div class="palomar-monitor-doc__inner">
+    <p class="eyebrow">Palomar Monitor</p>
+    <h1>App Privacy Policy</h1>
+    <p class="lede">Publisher: 97th Floor · Contact:
+      <a href="mailto:reporting@97thfloor.com">reporting@97thfloor.com</a></p>
+
+    <p>This policy describes how <strong>Palomar Monitor
+       by 97th Floor</strong> handles data. It covers the Palomar Monitor dashboard and the scanner
+       that supplies its data.</p>
+
+    <div class="callout">
+      <strong>Where data is processed and stored.</strong>
+      Palomar Monitor, including its database, runs on a single virtual machine hosted on
+      Amazon Web Services. Scan inputs are sent to the sub-processors listed below.
+      Specifics are set out below.
+    </div>
+
+    <h2>What the application collects</h2>
+    <table>
+      <thead>
+        <tr><th>Category</th><th>Data</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Configuration</td>
+          <td>Brand domain, target site URL, brand type,
+              tracked keywords, competitor names and domains, and scan preferences</td>
+        </tr>
+        <tr>
+          <td>Business contact (personal data)</td>
+          <td>The name and work email address supplied during onboarding, your
+              marketing preference, and a record of which version of the marketing
+              notice you were shown. The email is pre-filled from your Palomar Monitor account
+              for convenience and can be edited before submission.</td>
+        </tr>
+        <tr>
+          <td>Scan results</td>
+          <td>Visibility scores, AI-engine citations, keyword rankings, and generated
+              recommendations produced by Palomar Monitor about your brand</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>How the data is used</h2>
+    <ul>
+      <li><strong>To deliver the service</strong> — run scans, produce scores and
+          recommendations, send scan alerts and reports, provide support, and operate
+          your account.</li>
+      <li><strong>Marketing our own related services</strong> — occasional product
+          updates and search-visibility guidance from 97th Floor. We tell you about this
+          at the point you give us your address during setup, and offer you the chance to
+          decline it there. We use it only to tell you about our own services of a similar
+          kind to Palomar Monitor, never to market unrelated products and never on behalf of anyone
+          else. Every message carries a one-click unsubscribe. You can also opt out at any
+          time in <strong>Scan Settings</strong>, or by emailing
+          <a href="mailto:reporting@97thfloor.com">reporting@97thfloor.com</a>.</li>
+    </ul>
+    <p>97th Floor does not sell personal data.</p>
+
+    <h2>Who else receives data</h2>
+    <p>Palomar Monitor uses the following sub-processors to generate scan data. Each receives
+       only the inputs listed; <strong>none receives your contact details</strong>.</p>
+    <table>
+      <thead>
+        <tr><th>Sub-processor</th><th>Receives</th><th>Purpose</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>DataForSEO</td><td>Tracked keywords, brand and competitor domains</td>
+            <td>Search results, AI-engine answers, keyword and domain metrics</td></tr>
+        <tr><td>Anthropic</td><td>Tracked keywords and brand domain</td>
+            <td>AI-assistant visibility checks and recommendation drafting</td></tr>
+        <tr><td>Google PageSpeed Insights</td><td>Target site URL</td>
+            <td>Page performance and technical SEO measurement</td></tr>
+      </tbody>
+    </table>
+
+    <h2>How data is transferred, stored, and secured</h2>
+    <ul>
+      <li><strong>In transit</strong> — traffic between your browser, the Palomar Monitor
+          server, and sub-processors uses TLS.</li>
+      <li><strong>At rest</strong> — configuration and results are held in a MySQL
+          database on the Palomar Monitor server.</li>
+      <li><strong>Access</strong> — the dashboard and its data require a Palomar Monitor
+          account. Only staff accounts can change settings.</li>
+    </ul>
+
+    <h2>AI-generated content</h2>
+    <p>Palomar Monitor reports what generative AI engines — ChatGPT, Claude, Google
+       AI Overviews and Google AI Mode — say about your brand, and quotes
+       their answers verbatim on the AI Visibility tab. This content is generated
+       using Artificial Intelligence (AI). Please review it thoroughly for
+       accuracy and relevance.</p>
+    <p>Engine responses vary between runs and can be wrong. Palomar Monitor records what
+       an engine said at the moment it was asked; it does not verify the claims
+       inside that answer. The engine that produced each quote is named beside
+       it, and a scan that could not reach an engine says so on the dashboard
+       rather than reporting a silent zero.</p>
+
+    <h2>Retention</h2>
+    <p>Data is retained while the account is active. On offboarding, or on a verified
+       deletion request, personal data is deleted within a reasonable period, except
+       where retention is required to meet a legal obligation.</p>
+
+    <h2>Your rights</h2>
+    <p>You may request access to, correction of, or deletion of personal data, and may
+       opt out of marketing at any time. 97th Floor honours rights under the
+       <strong>GDPR</strong> and <strong>CCPA/CPRA</strong>. To exercise a right, email
+       <a href="mailto:reporting@97thfloor.com">reporting@97thfloor.com</a> from your
+       corporate email address.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>This policy may be updated. Material changes will be reflected on this page with
+       a revised date.</p>
+
+    <hr />
+    <footer>
+      Palomar Monitor by 97th Floor ·
+      Last updated 20 August 2026
+    </footer>
+  </div>
+</div>
