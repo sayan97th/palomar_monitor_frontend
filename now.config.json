@@ -1,0 +1,7 @@
+{
+    "scope": "x_2352902_palmon",
+    "scopeId": "5e27290240654ad184985b1711aa042d",
+    "name": "Palomar Monitor",
+    "tsconfigPath": "./src/server/tsconfig.json",
+    "packageSourceCodeOnInstance": true
+}
