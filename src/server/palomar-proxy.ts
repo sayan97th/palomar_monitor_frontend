@@ -16,7 +16,7 @@ import { RESTMessageV2 } from '@servicenow/glide/sn_ws'
  *  - the backend learns who the ServiceNow user is from trusted headers,
  *    which replaces the old email/password sign in.
  *
- * Configuration lives in system properties (src/fluent/properties.now.ts).
+ * Configuration lives in system properties (src/fluent/properties/backend.now.ts).
  */
 
 const PROP_PREFIX = 'x_2352902_palmon.'
@@ -101,12 +101,13 @@ function forward(method: HttpMethod, request: any, response: any): void {
         rm.setRequestHeader(prop('backend.api_key_header', 'X-API-Key') || 'X-API-Key', apiKey)
     }
 
-    // Who is asking. The backend should trust these ONLY when the API key matches.
+    // Who is asking. The backend trusts these ONLY when the API key matches. The user
+    // values are percent-encoded because HTTP headers cannot carry accents safely.
     rm.setRequestHeader('X-Palomar-Instance', String(gs.getProperty('instance_name', '')))
     rm.setRequestHeader('X-Palomar-User-Id', String(gs.getUserID()))
-    rm.setRequestHeader('X-Palomar-User-Login', String(gs.getUserName()))
-    rm.setRequestHeader('X-Palomar-User-Name', String(gs.getUserDisplayName()))
-    rm.setRequestHeader('X-Palomar-User-Email', String((user && user.getEmail()) || ''))
+    rm.setRequestHeader('X-Palomar-User-Login', encodeURIComponent(String(gs.getUserName())))
+    rm.setRequestHeader('X-Palomar-User-Name', encodeURIComponent(String(gs.getUserDisplayName())))
+    rm.setRequestHeader('X-Palomar-User-Email', encodeURIComponent(String((user && user.getEmail()) || '')))
     rm.setRequestHeader('X-Palomar-User-Is-Admin', isAdmin ? 'true' : 'false')
 
     if (method !== 'GET' && method !== 'DELETE') {
@@ -132,6 +133,8 @@ function forward(method: HttpMethod, request: any, response: any): void {
     }
 
     response.setStatus(status)
+    // A 204 (a deleted record) must not carry a body.
+    if (status === 204) return
     response.setContentType('application/json')
     response.getStreamWriter().writeString(body || '{}')
 }

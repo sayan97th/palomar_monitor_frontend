@@ -2,14 +2,17 @@ import '@servicenow/sdk/global'
 import { Property } from '@servicenow/sdk/core'
 
 // Backend connection settings, read by src/server/palomar-proxy.ts.
-// Set the real values on the instance (System Properties), not in source control.
+// These are the app's environment variables: each instance (dev, test, production) holds its own
+// values, set in System Properties. isPrivate keeps a later deployment from overwriting them, so
+// the values below are only the defaults of a first install. Never put the API key in this file.
 
 Property({
     $id: Now.ID['prop-backend-base-url'],
     name: 'x_2352902_palmon.backend.base_url',
     type: 'string',
-    value: '',
-    description: 'Base URL of the Palomar Monitor Python backend on AWS, without a trailing slash and without /api. Example: https://palomar-api.example.com',
+    value: 'https://api.palomar-monitor.97dev.com',
+    description: 'Base URL of the Palomar Monitor Python backend on AWS, without a trailing slash and without /api. Example: https://api.palomar-monitor.97dev.com',
+    isPrivate: true,
     roles: { read: ['admin'], write: ['admin'] },
 })
 
@@ -28,7 +31,8 @@ Property({
     name: 'x_2352902_palmon.backend.api_key_header',
     type: 'string',
     value: 'X-API-Key',
-    description: 'HTTP header that carries the backend API key.',
+    description: 'HTTP header that carries the backend API key. The Palomar Monitor backend reads X-API-Key.',
+    isPrivate: true,
     roles: { read: ['admin'], write: ['admin'] },
 })
 
@@ -38,5 +42,6 @@ Property({
     type: 'integer',
     value: 30000,
     description: 'Timeout in milliseconds for each call from the instance to the backend.',
+    isPrivate: true,
     roles: { read: ['admin'], write: ['admin'] },
 })
