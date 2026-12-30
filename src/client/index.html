@@ -2,6 +2,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ServiceNow fills this in with "true" or "false". Read by isGuest() in services/DVIService.ts. -->
+  <meta name="palomar-signed-in" content="$[gs.getSession().isLoggedIn()]" />
   <title>Palomar Monitor by 97th Floor</title>
 
   <!-- Initialize globals (window.g_ck, ...) and include ServiceNow's required scripts -->

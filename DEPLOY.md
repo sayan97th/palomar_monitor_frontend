@@ -112,6 +112,16 @@ Assign these roles to users or groups:
 
 Users with the instance `admin` role already have full access.
 
+### Public access (no ServiceNow login)
+
+Anyone with the dashboard URL can see a read-only version: scores, active keywords, citations, competitors and recommendations of the current brand. Editing, **Scan Settings**, assignees and suggested keywords still need a session and a role.
+
+1. Deploy the backend first. It must include `/api/public/dashboard`.
+2. On the instance, as `admin`, open `sys_public.list` and check that there is an active record with **Page** = `x_2352902_palmon_dashboard`. Create it if it is missing. This is what lets the page open without a login.
+3. Set `backend.base_url` and `backend.api_key` as in step 6. Visitors use the same properties: the instance reads them, never the browser.
+
+To close public access, deactivate that `sys_public` record **and** the `public_dashboard` resource of the **Palomar Monitor Proxy** Scripted REST API. Closing only the page leaves the data URL open.
+
 ## 8. Check that it works
 
 1. Open **https://dev520494.service-now.com/x_2352902_palmon_dashboard.do** while signed in, or go to **Palomar Monitor → Dashboard**.
@@ -120,7 +130,8 @@ Users with the instance `admin` role already have full access.
    - **Overview**, **AI Visibility**, **Keywords** and **Recommendations** tabs, plus **Scan Settings** for administrators.
    - No red error message under the header.
 3. Sign in as a user who only has `x_2352902_palmon.user`. The dashboard should load without the **Scan Settings** tab.
-4. After an update, open **Backend Settings** and confirm the properties kept their values.
+4. Open the dashboard in a private window, without signing in. It should show the data with no login prompt and no edit buttons.
+5. After an update, open **Backend Settings** and confirm the properties kept their values.
 
 > On the production backend, a scan spends real DataForSEO and Anthropic credit. You do not need to run one to check the deployment.
 
@@ -180,6 +191,7 @@ To see the status code, open the browser's developer tools, go to **Network** an
 | Symptom | Cause / fix |
 |---|---|
 | `401`, "could not authenticate with its backend" | The session expired (reload the page), or `backend.api_key` does not match any key in `SERVICENOW_API_KEYS`. |
+| "The dashboard data isn't available right now" in a private window | Look at the call to `palomar_proxy/public`. `404`: the backend does not have the public endpoint yet. `401` with "backend API key": wrong `backend.api_key`. `502` / `503`: see below. |
 | `403`, "You don't have access to Palomar Monitor's data" | The user has no Palomar Monitor role (step 7). |
 | `400` on every call | The API domain is missing from `DJANGO_ALLOWED_HOSTS` on the backend. |
 | `502` | The instance cannot reach the backend. Check `backend.base_url`, the firewall and the HTTPS certificate. |

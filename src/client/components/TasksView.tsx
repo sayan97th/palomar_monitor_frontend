@@ -37,6 +37,7 @@ export default function TasksView({
   users = [],
   onLoadUsers,
   onTaskUpdate,
+  readOnly = false,
 }) {
   const [stateFilter, setStateFilter] = useState('open'); // default to "open" — the actionable view
   const [impactFilter, setImpactFilter] = useState('all');
@@ -309,7 +310,9 @@ export default function TasksView({
                   )}
                 </div>
 
-                {/* Assignee section */}
+                {/* Assignee and actions. A visitor without a session cannot change tasks,
+                  * and is not told who they are assigned to. */}
+                {!readOnly && (<>
                 <div className="task-card__assignee">
                   <span className="task-card__assignee-label">
                     Assigned to:
@@ -388,6 +391,7 @@ export default function TasksView({
                     </button>
                   )}
                 </div>
+                </>)}
               </article>
             );
           })

@@ -22,6 +22,9 @@ import { RESTMessageV2 } from '@servicenow/glide/sn_ws'
 const PROP_PREFIX = 'x_2352902_palmon.'
 const ADMIN_ROLE = 'x_2352902_palmon.admin'
 
+// The only backend path a visitor without a session can reach. Fixed here, never read from the request.
+const PUBLIC_DASHBOARD_PATH = '/api/public/dashboard'
+
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 
 function prop(name: string, fallback: string = ''): string {
@@ -68,7 +71,8 @@ function readRequestBody(request: any): string {
     }
 }
 
-function forward(method: HttpMethod, request: any, response: any): void {
+/** A request to the backend with its address, timeout and API key set, or null after answering 503. */
+function createBackendRequest(method: HttpMethod, path: string, response: any): RESTMessageV2 | null {
     const baseUrl = prop('backend.base_url').trim().replace(/\/+$/, '')
     if (!baseUrl) {
         writeError(
@@ -77,17 +81,8 @@ function forward(method: HttpMethod, request: any, response: any): void {
             'The Palomar Monitor backend URL is not configured. Set the system property ' +
                 PROP_PREFIX + 'backend.base_url.'
         )
-        return
+        return null
     }
-
-    const path = String((request.queryParams && request.queryParams.path) || '')
-    if (!isAllowedPath(path)) {
-        writeError(response, 400, 'Invalid backend path.')
-        return
-    }
-
-    const user = gs.getUser()
-    const isAdmin = gs.hasRole(ADMIN_ROLE)
 
     const rm = new RESTMessageV2()
     rm.setHttpMethod(method.toLowerCase())
@@ -100,6 +95,21 @@ function forward(method: HttpMethod, request: any, response: any): void {
     if (apiKey) {
         rm.setRequestHeader(prop('backend.api_key_header', 'X-API-Key') || 'X-API-Key', apiKey)
     }
+    return rm
+}
+
+function forward(method: HttpMethod, request: any, response: any): void {
+    const path = String((request.queryParams && request.queryParams.path) || '')
+    if (!isAllowedPath(path)) {
+        writeError(response, 400, 'Invalid backend path.')
+        return
+    }
+
+    const user = gs.getUser()
+    const isAdmin = gs.hasRole(ADMIN_ROLE)
+
+    const rm = createBackendRequest(method, path, response)
+    if (!rm) return
 
     // Who is asking. The backend trusts these ONLY when the API key matches. The user
     // values are percent-encoded because HTTP headers cannot carry accents safely.
@@ -114,7 +124,11 @@ function forward(method: HttpMethod, request: any, response: any): void {
         rm.setRequestHeader('Content-Type', 'application/json')
         rm.setRequestBody(readRequestBody(request) || '{}')
     }
+    sendToBackend(rm, response)
+}
 
+/** Run the request and pass the backend's status code and body back unchanged. */
+function sendToBackend(rm: RESTMessageV2, response: any): void {
     let status = 0
     let body = ''
     try {
@@ -137,6 +151,15 @@ function forward(method: HttpMethod, request: any, response: any): void {
     if (status === 204) return
     response.setContentType('application/json')
     response.getStreamWriter().writeString(body || '{}')
+}
+
+/**
+ * Read-only dashboard data for visitors with no ServiceNow session. The route requires no
+ * authentication, so nothing from the request is forwarded: not a path, a query or a body.
+ */
+export function publicDashboard(request: any, response: any): void {
+    const rm = createBackendRequest('GET', PUBLIC_DASHBOARD_PATH, response)
+    if (rm) sendToBackend(rm, response)
 }
 
 export function proxyGet(request: any, response: any): void {

@@ -8,7 +8,36 @@ declare global {
     }
 }
 
+interface SetupConfig {
+    domain: string
+    url: string
+    brandName: string
+    brandType: string
+    setupComplete: boolean
+    isAdmin: boolean
+    scanJobState: string
+    scanJobError: string
+    scanWarnings: string
+}
+
+interface PersonaConfig {
+    role: string
+    problem: string
+    segment: string
+    scanMode: 'track' | 'explore'
+    baselineReset: { date: string; reason: string } | null
+}
+
 const direct_base_url = DIRECT_API_BASE_URL.replace(/\/+$/, '')
+
+/**
+ * True when ServiceNow served the page to someone who is not signed in. Local development
+ * leaves the tag's placeholder in place, which counts as signed in.
+ */
+export function isGuest(): boolean {
+    const tag = document.querySelector('meta[name="palomar-signed-in"]')
+    return tag?.getAttribute('content')?.trim() === 'false'
+}
 
 /**
  * Data access for the Palomar Monitor dashboard.
@@ -18,8 +47,9 @@ const direct_base_url = DIRECT_API_BASE_URL.replace(/\/+$/, '')
  * there: through the ServiceNow proxy (default) or straight to the backend.
  * See config.ts.
  *
- * There is no sign in. Inside ServiceNow the user is already authenticated by
- * the instance; the proxy forwards who they are to the backend.
+ * There is no sign in screen. A user with a ServiceNow session is identified by the
+ * instance, and the proxy forwards who they are to the backend. A visitor without one
+ * (see isGuest) can only call getPublicDashboard, which is read-only.
  */
 export class DVIService {
     private baseUrl: string
@@ -60,6 +90,53 @@ export class DVIService {
             headers,
             credentials: 'same-origin',
         })
+    }
+
+    /**
+     * Everything a visitor without a session may see, in one call. The authenticated route is
+     * not tried first: its 401 makes the browser open a username and password prompt.
+     */
+    async getPublicDashboard() {
+        const response = await fetch(`${PROXY_BASE_URL}/public`, {
+            headers: { Accept: 'application/json' },
+            credentials: 'same-origin',
+        })
+        if (!response.ok) {
+            throw new Error(`Failed to fetch the public dashboard: ${response.status} ${response.statusText}`)
+        }
+        const { result } = await response.json()
+        const props: Record<string, string> = result.properties
+        return {
+            config: this.parseSetup(props, false),
+            tier: this.parseTier(props),
+            personaConfig: this.parsePersona(props),
+            scores: result.scores[0] || null,
+            // Sent newest first, so the limit keeps the latest scans. The chart reads oldest first.
+            history: [...result.scores].reverse(),
+            allKeywords: result.keywords,
+            suggested: [],
+            allTasks: result.tasks,
+            allCitations: result.citations,
+            allCompetitors: result.competitors,
+            keywordHist: result.keyword_history,
+        }
+    }
+
+    /** The same data for a signed in user, except the config, which the caller already has. */
+    async getDashboard(brand: string) {
+        const [scores, history, allKeywords, suggested, allTasks, allCitations, allCompetitors, tier, personaConfig, keywordHist] = await Promise.all([
+            this.getLatestScores(brand),
+            this.getScoreHistory(brand),
+            this.getAllKeywords(brand),
+            this.getSuggestedKeywords(brand),
+            this.getAllTasks(brand),
+            this.getCitations(brand),
+            this.getCompetitors(brand),
+            this.getLicenseTier(),
+            this.getPersonaConfig(),
+            this.getKeywordHistory(brand),
+        ])
+        return { scores, history, allKeywords, suggested, allTasks, allCitations, allCompetitors, tier, personaConfig, keywordHist }
     }
 
     // Canonical brand-domain form, matching the scanner's normalize_domain():
@@ -377,24 +454,22 @@ export class DVIService {
 
     async getLicenseTier(): Promise<'free' | 'premium'> {
         const { props } = await this.readConfig()
+        return this.parseTier(props)
+    }
+
+    private parseTier(props: Record<string, string>): 'free' | 'premium' {
         return props['license_tier'] === 'premium' ? 'premium' : 'free'
     }
 
     // Returns isAdmin alongside the setup properties because both come from the
     // same payload — the caller needs them together to decide whether to show
     // the setup wizard, and asking twice invites the two answers to disagree.
-    async getSetupConfig(): Promise<{
-        domain: string
-        url: string
-        brandName: string
-        brandType: string
-        setupComplete: boolean
-        isAdmin: boolean
-        scanJobState: string
-        scanJobError: string
-        scanWarnings: string
-    }> {
+    async getSetupConfig(): Promise<SetupConfig> {
         const { props, isAdmin } = await this.readConfig()
+        return this.parseSetup(props, isAdmin)
+    }
+
+    private parseSetup(props: Record<string, string>, isAdmin: boolean): SetupConfig {
         return {
             domain: props['target_domain'] || '',
             url: props['target_url'] || '',
@@ -441,14 +516,12 @@ export class DVIService {
 
     // ----- Persona-driven prompts (PERSONA_PROMPTS_SPEC.md) -----
 
-    async getPersonaConfig(): Promise<{
-        role: string
-        problem: string
-        segment: string
-        scanMode: 'track' | 'explore'
-        baselineReset: { date: string; reason: string } | null
-    }> {
+    async getPersonaConfig(): Promise<PersonaConfig> {
         const { props } = await this.readConfig()
+        return this.parsePersona(props)
+    }
+
+    private parsePersona(props: Record<string, string>): PersonaConfig {
         const role = props['persona_role'] || ''
         const problem = props['persona_problem'] || ''
         const segment = props['persona_segment'] || ''

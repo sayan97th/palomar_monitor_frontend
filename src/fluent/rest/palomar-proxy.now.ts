@@ -1,6 +1,6 @@
 import '@servicenow/sdk/global'
 import { RestApi } from '@servicenow/sdk/core'
-import { proxyDelete, proxyGet, proxyPatch, proxyPost, proxyPut } from '../../server/palomar-proxy'
+import { proxyDelete, proxyGet, proxyPatch, proxyPost, proxyPut, publicDashboard } from '../../server/palomar-proxy'
 import { palomarProxyAcl } from '../security/roles.now'
 
 // Same-origin gateway from the dashboard to the Python backend on AWS.
@@ -16,6 +16,20 @@ RestApi({
     produces: 'application/json',
     enforceAcl: [palomarProxyAcl],
     routes: [
+        {
+            // The only route open to visitors who are not signed in. It takes no input and can
+            // only read /api/public/dashboard. Every other route still needs a session.
+            $id: Now.ID['route-public-dashboard'],
+            name: 'public_dashboard',
+            method: 'GET',
+            path: '/public',
+            script: publicDashboard,
+            authentication: false,
+            authorization: false,
+            internalRole: false,
+            enforceAcl: [],
+            shortDescription: 'Read-only dashboard data for visitors without a ServiceNow session.',
+        },
         {
             $id: Now.ID['route-proxy-get'],
             name: 'proxy_get',

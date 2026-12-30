@@ -17,7 +17,17 @@ export default defineConfig(({ mode }) => {
         throw new Error('BACKEND_BASE_URL and BACKEND_API_KEY are required. Copy .env.example to .env.local.')
     }
 
+    // The same page a visitor without a ServiceNow session gets.
+    const is_guest = env.DEV_USER_IS_GUEST === 'true'
+
     return {
+        plugins: [
+            {
+                name: 'palomar-signed-in',
+                transformIndexHtml: (html: string) =>
+                    html.replace('$[gs.getSession().isLoggedIn()]', String(!is_guest)),
+            },
+        ],
         root: `${project_root}src/client`,
         // Keeps the variables above out of import.meta.env, and so out of the browser.
         envDir: false,
@@ -25,6 +35,12 @@ export default defineConfig(({ mode }) => {
             port: 5173,
             strictPort: true,
             proxy: {
+                [`${PROXY_BASE_URL}/public`]: {
+                    target: env.BACKEND_BASE_URL.replace(/\/+$/, ''),
+                    changeOrigin: true,
+                    rewrite: () => '/api/public/dashboard',
+                    headers: { 'X-API-Key': env.BACKEND_API_KEY },
+                },
                 [`${PROXY_BASE_URL}/request`]: {
                     target: env.BACKEND_BASE_URL.replace(/\/+$/, ''),
                     changeOrigin: true,

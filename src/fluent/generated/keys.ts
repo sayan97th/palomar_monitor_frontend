@@ -101,6 +101,10 @@ declare global {
                         table: 'sys_ws_operation'
                         id: '5fc95cf536bc43bcb4c48814eeaa00f2'
                     }
+                    'route-public-dashboard': {
+                        table: 'sys_ws_operation'
+                        id: 'a0fe714b92ea42f1914a310f6a7f5692'
+                    }
                     'src_server_palomar-proxy_ts': {
                         table: 'sys_module'
                         id: '282762a9faee45bf9c66a84e8916aa0f'

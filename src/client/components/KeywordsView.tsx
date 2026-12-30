@@ -350,6 +350,7 @@ export default function KeywordsView({ keywords, suggestedKeywords = [], citatio
       )}
 
       {/* Add keyword — inline form toggled by the Add Keyword button */}
+      {onAdd && (
       <div className="kw-add-row">
         {atLimit && (
           <div className="kw-limit-banner">
@@ -409,6 +410,7 @@ export default function KeywordsView({ keywords, suggestedKeywords = [], citatio
           </form>
         ) : null}
       </div>
+      )}
 
       {/* Summary stats row */}
       <section className="kw-stats">

@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useMemo, useRef } from 'react';
-import { DVIService } from './services/DVIService';
+import { DVIService, isGuest } from './services/DVIService';
 import { display, value, brandLabel as resolveBrandLabel, cleanDomain } from './utils/fields';
 import ScoreDisplay from './components/ScoreDisplay';
 import ScoreChart from './components/ScoreChart';
@@ -22,10 +22,11 @@ const ALL_TABS = [
   { id: 'settings', label: 'Scan Settings', adminOnly: true },
 ];
 
-// No sign in: inside ServiceNow the user is already authenticated by the
-// instance, so the dashboard loads straight away.
+// No sign in screen: a ServiceNow user is already authenticated by the instance,
+// and a visitor without a session gets the same dashboard, read-only.
 export default function App() {
   const service = useMemo(() => new DVIService(), []);
+  const guest = useMemo(isGuest, []);
   const [isDviAdmin, setIsDviAdmin] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
   const [latestScores, setLatestScores] = useState(null);
@@ -237,27 +238,19 @@ export default function App() {
   useEffect(() => {
     const loadDashboardData = async () => {
       try {
-        // Load the setup config first so scores/tasks can be scoped to the
-        // currently-configured brand domain (rows are tagged per scan).
-        const config = await service.getSetupConfig();
-        const brand = config.domain;
-        setBrandDomain(brand || '');
+        // A visitor gets everything in one call. A signed in user loads the config first, so
+        // scores/tasks can be scoped to the configured brand domain (rows are tagged per scan).
+        const publicDashboard = guest ? await service.getPublicDashboard() : null;
+        const config = publicDashboard ? publicDashboard.config : await service.getSetupConfig();
+        setBrandDomain(config.domain || '');
         setBrandName(config.brandName || '');
         setScanJobState(config.scanJobState || '');
         setScanJobError(config.scanJobError || '');
         setScanWarnings(config.scanWarnings || '');
-        const [scores, history, allKeywords, suggested, allTasks, allCitations, allCompetitors, tier, personaConfig, keywordHist] = await Promise.all([
-          service.getLatestScores(brand),
-          service.getScoreHistory(brand),
-          service.getAllKeywords(brand),
-          service.getSuggestedKeywords(brand),
-          service.getAllTasks(brand),
-          service.getCitations(brand),
-          service.getCompetitors(brand),
-          service.getLicenseTier(),
-          service.getPersonaConfig(),
-          service.getKeywordHistory(brand),
-        ]);
+        const {
+          scores, history, allKeywords, suggested, allTasks, allCitations,
+          allCompetitors, tier, personaConfig, keywordHist,
+        } = publicDashboard || await service.getDashboard(config.domain);
 
         setLatestScores(scores);
         setScoreHistory(history);
@@ -283,7 +276,9 @@ export default function App() {
         const msg = String((error && (error as any).message) || '');
         // Name the likely cause rather than blaming "the connection".
         setLoadError(
-          msg.includes('401')
+          guest
+            ? "The dashboard data isn't available right now. Please try again later."
+            : msg.includes('401')
             ? 'Palomar Monitor could not authenticate with its backend. Reload the page. If it persists, an administrator should check the backend API key in the app system properties.'
             : msg.includes('403')
               ? "You don't have access to Palomar Monitor's data. Ask your ServiceNow administrator to grant you a Palomar Monitor role."
@@ -297,7 +292,7 @@ export default function App() {
     };
 
     loadDashboardData();
-  }, [service]);
+  }, [service, guest]);
 
   if (loading) {
     return <div className="dashboard-loading">Loading dashboard...</div>;
@@ -644,10 +639,10 @@ export default function App() {
             competitors={competitors}
             onApprove={handleApproveKeyword}
             onReject={handleRejectKeyword}
-            onAdd={handleAddKeyword}
-            onDeactivate={handleDeactivateKeyword}
+            onAdd={guest ? null : handleAddKeyword}
+            onDeactivate={guest ? null : handleDeactivateKeyword}
             licenseTier={licenseTier}
-            service={service}
+            service={guest ? null : service}
             latestScore={latestScores}
             keywordHistory={keywordHistory}
           />
@@ -663,6 +658,7 @@ export default function App() {
             users={users}
             onLoadUsers={handleLoadUsers}
             onTaskUpdate={handleTaskUpdate}
+            readOnly={guest}
           />
         )}
 

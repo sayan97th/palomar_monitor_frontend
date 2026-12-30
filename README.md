@@ -14,7 +14,10 @@ Browser (ServiceNow session)
                  └─ RESTMessageV2 ──► https://<backend>/api/...   Python API on AWS
 ```
 
-- **No login screen.** The user is already signed in to ServiceNow. The dashboard loads directly.
+- **No login screen.** A user signed in to ServiceNow gets the full dashboard, according to their role.
+- **Public visitors are read-only.** Without a session the page calls `/palomar_proxy/public`, the only route that needs
+  no authentication. It takes no input and can only read `/api/public/dashboard`, where the backend lists the public
+  fields (`api/public_service.py`). See [DEPLOY.md](DEPLOY.md#public-access-no-servicenow-login).
 - **No CORS needed.** The browser only talks to the instance. The instance calls the backend server side.
 - **No secret in the browser.** The backend API key is a `password2` system property on the instance.
 
@@ -54,6 +57,8 @@ make local          # or "make local-demo" to start with a demo brand and stub s
 cp .env.example .env.local
 npm run dev:local   # http://localhost:5173
 ```
+
+Set `DEV_USER_IS_GUEST=true` in `.env.local` to see the page as a public visitor.
 
 `npm run dev` is different: it live reloads the page on an instance, and that instance cannot reach
 `localhost`. Point its `backend.base_url` at a backend with a public HTTPS address.
